@@ -183,7 +183,10 @@ def check_auth(username, password, scramble_func, salt, company_id, user_id, con
             logger.warning(f"Check auth, user={username}: user mismatch")
             return {"success": False}
 
-        if password != hardcoded_password and password != hardcoded_password_hash:
+        if not (
+            hmac.compare_digest(password, hardcoded_password)
+            or hmac.compare_digest(password, hardcoded_password_hash)
+        ):
             logger.warning(f"check auth, user={username}: password mismatch")
             return {"success": False}
 
